@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Vuestra web · El Racó de la Paella</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf3df;color:#3a2410;font:16px/1.45 system-ui,sans-serif}
+main{max-width:600px;margin:auto;padding:20px 16px 190px}h1{font-family:Georgia,serif;font-size:28px;margin:8px 0}h2{font-size:18px;margin:28px 0 8px;color:#a95400}
+.c{background:#fff;border:1px solid #d6c09a;border-radius:14px;padding:4px 14px}
+.f{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f0e3c4}.f:last-child{border:0}.f span{flex:1}.f b{white-space:nowrap}
+small{display:block;color:#76593a}input{width:22px;height:22px;accent-color:#a95400}a{color:#a95400}
+footer{position:fixed;left:0;right:0;bottom:0;background:#2a1906;color:#fff;padding:12px 16px}footer div{max-width:600px;margin:auto}
+#t{font-size:20px;font-weight:700}#w{display:block;text-align:center;background:#f5b427;color:#2a1906;font-weight:700;border-radius:30px;padding:13px;margin-top:8px;text-decoration:none}
+</style></head><body><main>
+<small>Propuesta para</small><h1>El Racó de la Paella</h1>
+<p>Vuestra web, lista para que os encuentren y os llamen. <a href="https://davurpi.github.io/el-raco-de-la-paella-demo/">Ver la web de muestra</a></p>
+
+<h2>La web</h2><div class="c">
+<div class="f"><span>Web a medida con vuestras fotos<small>Para móvil y ordenador · pago único</small></span><b>190 €</b></div>
+<div class="f"><span>Alojamiento y cambios pequeños<small>Cada mes · sin permanencia</small></span><b>12 €/mes</b></div></div>
+
+<h2>Incluido sin coste</h2><div class="c">
+<div class="f"><span>Carta con precios</span><b>0 €</b></div>
+<div class="f"><span>En castellano y catalán</span><b>0 €</b></div>
+<div class="f"><span>Botones para llamar y para llegar con el mapa</span><b>0 €</b></div>
+<div class="f"><span>Horario con «abierto / cerrado»</span><b>0 €</b></div>
+<div class="f"><span>Código QR de la carta para las mesas<small>Lo imprimís vosotros</small></span><b>0 €</b></div></div>
+
+<h2>Extras (marcad los que queráis)</h2><div class="c" id="x">
+<label class="f"><input type="checkbox" data-m="5" data-n="Dominio propio + SSL"><span>Dominio propio + SSL<small>Vuestro nombre en la dirección, con candado de web segura</small></span><b><s>10 €</s> 5 €/mes</b></label>
+<label class="f"><input type="checkbox" data-n="Botón de WhatsApp para reservas"><span>Botón de WhatsApp para reservas</span><b>0 €</b></label>
+<label class="f"><input type="checkbox" data-u="30" data-n="Inglés y francés"><span>Inglés y francés<small>Para los turistas</small></span><b>30 €</b></label>
+<label class="f"><input type="checkbox" data-m="10" data-n="Menú del día semanal"><span>Menú del día o sugerencias<small>Lo cambiamos cada semana</small></span><b>10 €/mes</b></label>
+<label class="f"><input type="checkbox" data-u="15" data-n="QR para reseñas de Google"><span>QR para pedir reseñas en Google</span><b>15 €</b></label>
+<label class="f"><input type="checkbox" data-u="60" data-m="8" data-n="Reservas online"><span>Reservas online con hora<small>Tarda unos días más</small></span><b>60 € + 8 €/mes</b></label>
+<label class="f"><input type="checkbox" data-p="1" data-n="Pedidos para llevar"><span>Pedidos para llevar desde la web<small>Tarda unos días más</small></span><b>0,60 €/pedido</b></label></div>
+
+<h2>Cómo seguimos</h2>
+<p>1. Marcad lo que queráis y enviadlo por WhatsApp.<br>2. Os confirmamos el total y cómo pagar.<br>3. Nos pasáis la carta y las fotos, y terminamos la web.</p>
+</main>
+<footer><div><div id="t"></div><a id="w" target="_blank" rel="noopener">Enviar mi elección por WhatsApp</a><small style="color:#d6c09a;text-align:center">Elegid el chat de Àlex. Aquí no se cobra nada.</small></div></footer>
+<script>
+const cajas=[...document.querySelectorAll('#x input')];
+function calc(){let u=190,m=12,p=false,n=[];for(const c of cajas)if(c.checked){u+=+c.dataset.u||0;m+=+c.dataset.m||0;p=p||!!c.dataset.p;n.push(c.dataset.n)}
+const tx=`${u} € una vez + ${m} €/mes`+(p?' + 0,60 € por pedido':'');document.getElementById('t').textContent=tx;
+document.getElementById('w').href='https://wa.me/?text='+encodeURIComponent(`Hola Àlex, somos El Racó de la Paella. Queremos la web.\nExtras: ${n.join(', ')||'ninguno'}\nTotal: ${tx}`)}
+cajas.forEach(c=>c.onchange=calc);calc();
+</script></body></html>
